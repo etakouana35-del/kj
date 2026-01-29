@@ -1,0 +1,97 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+html_template = """
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>ETS GOOD DAV NET</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #00FFFF;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #FFAA00;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #111111;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #00FFFF;
+        }
+        pre {
+            background-color: #222222;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            color: #00FF00;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #00FFFF;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #00AAFF;
+        }
+    </style>
+</head>
+<body>
+    <h1>ETS GOOD DAV NET</h1>
+    <div class="container">
+        <h2>Résumé de création d'un EXE en Python</h2>
+        <p>Voici les étapes pour transformer un script Python en fichier exécutable :</p>
+        <pre id="commands">
+# Aller dans le dossier contenant le script
+cd C:\\Users\\DAVID\\Desktop\\le_nom_du_dossier
+
+# Lancer le script (optionnel)
+python app.py
+
+# Installer PyInstaller
+pip install pyinstaller
+
+# Créer l'exécutable
+pyinstaller --onefile --windowed nom_de_l_application.py
+
+# Exemple concret :
+pip install pyinstaller
+pyinstaller --onefile --windowed BOUTEUR1.py
+        </pre>
+        <button onclick="copyCommands()">Copier les commandes</button>
+    </div>
+
+    <script>
+        function copyCommands() {
+            const text = document.getElementById('commands').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Commandes copiées dans le presse-papiers !');
+            }).catch(err => {
+                alert('Erreur de copie : ' + err);
+            });
+        }
+    </script>
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(html_template)
+
+if __name__ == "__main__":
+    app.run(debug=True)
